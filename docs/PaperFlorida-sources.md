@@ -22,6 +22,19 @@ In the editor use **Tools → Paper Florida → Ocean Drive** to return to the s
 
 Counts come from `Saved/PaperFL/streets/stats.json` and `Saved/PaperFL/city_stats.json`. A single street can contribute multiple segments. Counts exclude the statewide highway layer and exclude supplemental sidewalks drawn from road class. South Beach covers about 1 × 2 km. Each other area covers a 1.5 × 1.5 km square, clipped at water. The statewide OSM extract cached as `streets/florida.osm.pbf` is separate from these eight generated neighborhoods.
 
+## Screenshots
+
+Editor captures of `/Game/ViceVersa/Maps/L_PaperFlorida`, taken 18 December 2026 with the **Tools → Paper Florida** views:
+
+| View | Image |
+| --- | --- |
+| Ocean Drive, South Beach | ![Ocean Drive, South Beach](screenshots/paper-florida-ocean-drive.png) |
+| Downtown Miami | ![Downtown Miami](screenshots/paper-florida-miami.png) |
+| Tampa | ![Tampa](screenshots/paper-florida-tampa.png) |
+| Key West | ![Key West](screenshots/paper-florida-key-west.png) |
+| Orlando | ![Orlando](screenshots/paper-florida-orlando.png) |
+| Florida state overview | ![Florida state overview](screenshots/paper-florida-state-overview.png) |
+
 ## Credits and licenses
 
 * Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Overture Maps Foundation](https://overturemaps.org/). The [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) covers OSM data. Overture lists its Base, Buildings and Transportation themes under ODbL and lists additional upstream credits, including Microsoft Global ML Building Footprints and Esri Community Maps contributors, in its [attribution guide](https://docs.overturemaps.org/attribution/). These generators use release `2026-12-16.0`. See the [OSMF attribution guidance for games](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines#Computer_games_and_simulations) when preparing player-facing credits. Review the ODbL provisions on sharing adapted databases before distributing data.

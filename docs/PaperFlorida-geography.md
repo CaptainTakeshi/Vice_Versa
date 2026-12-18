@@ -10,6 +10,10 @@ The five files in `Content/ViceVersa/Geography/` provide indexed data for nearby
 | Cover.pft | PFC1 | 564,382 | 158,026,976 | 140,195,625 classified land cells |
 | Border.pft | PFE1 | 2,401 | 1,445,418 | Sparse height overrides for the northern border backdrop (scenery) |
 
+![Editor state overview of the Paper Florida map: the 1:1 Florida landmass with land-cover colours and water](screenshots/paper-florida-state-overview.png)
+
+*Editor state overview of `/Game/ViceVersa/Maps/L_PaperFlorida` (18 December 2026).*
+
 ## Sources, credits and limits
 
 * **Buildings and streets.** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Overture Maps Foundation. Overture release `2026-12-16.0`, Buildings, Transportation and Base themes, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [Overture's upstream credits](https://docs.overturemaps.org/attribution/), including Microsoft Global ML Building Footprints and Esri Community Maps contributors. Review [game attribution guidance](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines#Computer_games_and_simulations) and ODbL database sharing terms before distribution.

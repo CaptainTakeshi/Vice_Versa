@@ -1,6 +1,6 @@
 # Paper Florida statewide geography
 
-The five files in `Content/ViceVersa/Geography/` provide indexed data for nearby terrain and scenery. The runtime loads Buildings, Streets, Elevation and Cover. `Border.pft` is a sparse PFE1 elevation override for the northern border backdrop; only `tools/paperfl/drape_edge.py` reads it. Buildings and streets leave room for the [eight separately generated neighborhoods](PaperFlorida-sources.md). The counts below describe the exported data, independently of how many tiles Unreal draws.
+The five files in `Content/ViceVersa/Geography/` provide indexed data for nearby terrain and scenery. The runtime loads Buildings, Streets, Elevation and Cover. `Border.pft` is a sparse PFE1 elevation override for the northern border backdrop; the runtime applies it to streamed tiles near the border, and `tools/paperfl/drape_edge.py` also reads it to drape the edge meshes. Buildings and streets leave room for the [eight separately generated neighborhoods](PaperFlorida-sources.md). The counts below describe the exported data, independently of how many tiles Unreal draws.
 
 | File | Magic | Nonempty tiles | Bytes | Coverage |
 | --- | --- | ---: | ---: | --- |
@@ -8,11 +8,15 @@ The five files in `Content/ViceVersa/Geography/` provide indexed data for nearby
 | Streets.pft | PFS1 | 344,800 | 267,334,656 | 5,557,204 line records from 3,199,963 source segments |
 | Elevation.pft | PFE1 | 565,091 | 340,184,798 | 140,195,834 distinct land nodes |
 | Cover.pft | PFC1 | 564,382 | 158,026,976 | 140,195,625 classified land cells |
-| Border.pft | PFE1 | 2,401 | 1,445,418 | Sparse height overrides for the northern border backdrop (scenery) |
+| Border.pft | PFE1 | 2,401 | 1,445,418 | Sparse height overrides for the northern border backdrop (scenery); the runtime also applies them in its 3 x 3 tile neighbourhood |
 
 ![Editor state overview of the Paper Florida map: the 1:1 Florida landmass with land-cover colours and water](screenshots/paper-florida-state-overview.webp)
 
 *Editor state overview of `/Game/ViceVersa/Maps/L_PaperFlorida` (18 December 2026).*
+
+## Runtime terrain rules
+
+`ViceVersaGeography.cpp` reads the nine `Cover.pft` tiles around each terrain tile. A raised elevation node is reset to 0 when any of the four land-cover cells touching it has code 0 (missing land). This keeps the FWC shoreline where the 32 m grid raises a node beside water or outside the state land mask. The runtime also applies `Border.pft` heights (578-byte, 17 x 17 tiles) to nodes in its 3 x 3 tile neighbourhood, with the same 400 m district feather as the other heights. `tools/paperfl/drape_edge.py` repeats these rules when it drapes the edge meshes.
 
 ## Sources, credits and limits
 

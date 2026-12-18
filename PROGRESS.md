@@ -1,6 +1,6 @@
 # PROGRESS.md
 
-Updated 2026-12-17. The earlier phase plan below describes the deleted L_ViceVersa map. The user requested a clean new world and approved the new default paths.
+Updated 2026-12-18. The earlier phase plan below describes the deleted L_ViceVersa map. The user requested a clean new world and approved the new default paths.
 
 ## Paper Florida
 
@@ -9,6 +9,15 @@ The new editor and game default is `/Game/ViceVersa/Maps/L_PaperFlorida`. Tools 
 The [source and coverage guide](docs/PaperFlorida-sources.md) lists the measured inputs and estimates. The coast, major routes and land-cover layers span the state. Detailed streets and building exteriors cover eight neighborhoods. Height defaults, inferred road widths, flat terrain and bridges, stylized façades, and procedural marine habitats remain approximations. The former airport and deleted map were not restored.
 
 The PIE walk scenario `20261217T201108Z-D5D9E78B` moved 5.06 m. Corrected pavement allowed the car to travel beyond the previous 90 cm obstruction. On the RTX 3070 the 600-frame 1080p PIE sample `Saved/Profiling/CSV/Profile(20261217_151211).csv` averaged 71.41 fps with one 47.85 ms frame and a local memory peak of 4,120 MiB. This sample predates the final extension of the northern backdrop. A packaged statewide benchmark, full street coverage, surveyed elevations and bathymetry remain outstanding.
+
+### Fixes (2026-12-18)
+
+The Paper Florida map, 26 treeline meshes and 25 external actor packages were updated and re-imported with these fixes (commit `8460ab4e`).
+
+- **Bridge decks.** New tool `tools/paperfl/bridge_gaps.py` runs after `cities.py`, `routes.py` and `state_streets.py`. It reads Overture `2026-12-16.0` `is_bridge` flags and width rules, and adds 3.6 cm road-layer strips only where a flagged bridge centerline has no deck inside the seven 1.5 km district squares. Output `Saved/PaperFL/bridge_gaps.json`: 18 tiles and 433 triangles in Tampa (6 tiles), Miami (5), Orlando (5), Jacksonville (1) and Pensacola (1). Key West and Tallahassee had no gap; South Beach is not covered by this tool.
+- **Shoreline edges.** `ViceVersaGeography.cpp` (`FTile::Build`) reads the 3 x 3 neighbouring `Cover.pft` tiles before terrain is built. If any of the four land-cover cells touching a raised elevation node has code 0 (not land), the node is reset to 0 height. This keeps the FWC shoreline where the 32 m DEM raises a node beside water. `Border.pft` (578-byte height tiles) is loaded once into a static map and applied to the ground heights of the same 3 x 3 neighbourhood with the district feather, so streamed tiles near the northern backdrop use its heights.
+- **Sign grounding.** `tools/paperfl/drape_edge.py` adds `base_height(height, a, b)`: the lowest terrain along a vertex edge, including internal 32 m grid lines and NW-SE diagonals, with an 8 cm margin. Sign posts (the first four quads of each sign) and card bottoms now extend down to that low point; boards, lettering and canopies keep the uniform ground lift. The check step was updated for the dropped feet. The tool reports 26 treeline tiles, 25 closures, 76,843 cards and 64,557 raised groups. The 26 regenerated treeline tiles were imported into the existing treeline meshes.
+- **Reef shelf depth.** `ViceVersaPlayerCharacter.cpp` caps the procedural shelf near José Cuervo Reef (habitat cells X 6616..6619, Y 6808..6811) and sets the habitat level to 5 on the 3 x 3 cells around cell 6617, 6809. The reef cell skips the procedural fish school and shelf sinkholes, because the World Partition cell holds the mapped fish school. Inside the inscribed disk of the 26-sided reef platform (radius 1,072 cm around world (23,821,356.84, 24,505,106.44) cm), the depth gauge shows "José Cuervo Reef" as the site and a floor depth of about 6.1 m (20 ft), the Miami-Dade catalog sounding. The ocean debug log now says "procedural base" instead of "bottom".
 
 ## Historical work
 

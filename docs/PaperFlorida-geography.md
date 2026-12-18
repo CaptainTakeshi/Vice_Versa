@@ -1,6 +1,6 @@
 # Paper Florida statewide geography
 
-The four files in `Content/ViceVersa/Geography/` provide indexed data for nearby terrain and scenery. Buildings and streets leave room for the [eight separately generated neighborhoods](PaperFlorida-sources.md). The counts below describe the exported data, independently of how many tiles Unreal draws.
+The five files in `Content/ViceVersa/Geography/` provide indexed data for nearby terrain and scenery. The runtime loads Buildings, Streets, Elevation and Cover. `Border.pft` is a sparse PFE1 elevation override for the northern border backdrop; only `tools/paperfl/drape_edge.py` reads it. Buildings and streets leave room for the [eight separately generated neighborhoods](PaperFlorida-sources.md). The counts below describe the exported data, independently of how many tiles Unreal draws.
 
 | File | Magic | Nonempty tiles | Bytes | Coverage |
 | --- | --- | ---: | ---: | --- |
@@ -8,6 +8,7 @@ The four files in `Content/ViceVersa/Geography/` provide indexed data for nearby
 | Streets.pft | PFS1 | 344,800 | 267,334,656 | 5,557,204 line records from 3,199,963 source segments |
 | Elevation.pft | PFE1 | 565,091 | 340,184,798 | 140,195,834 distinct land nodes |
 | Cover.pft | PFC1 | 564,382 | 158,026,976 | 140,195,625 classified land cells |
+| Border.pft | PFE1 | 2,401 | 1,445,418 | Sparse height overrides for the northern border backdrop (scenery) |
 
 ## Sources, credits and limits
 

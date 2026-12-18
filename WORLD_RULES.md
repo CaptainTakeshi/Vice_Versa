@@ -2,6 +2,8 @@
 
 Saved 2026-12-17. Map name filled in: L_ViceVersa (/Game/ViceVersa/Maps/L_ViceVersa).
 
+> **Update 2026-12-18:** the old `L_ViceVersa` map was deleted. The game world is now Paper Florida: `/Game/ViceVersa/Maps/L_PaperFlorida` (World Partition, 256 m cells, 768 m loading range). Rules below that name `L_ViceVersa`, the airport or the first map describe the earlier plan and are historical. Current map details, sources and limits are in `README.md` and `docs/PaperFlorida-*.md`.
+
 ## GOAL
 One walkable, 1:1 scale Florida with a construction paper look.
 For now build only the world: land, water, buildings, roads,

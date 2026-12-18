@@ -2,7 +2,7 @@
 
 **A massive open-world game set in a 1:1 paper-cutout Florida.**
 
-Vice Versa is a massive open-world action parody built in Unreal Engine 5.8. It rebuilds the state of Florida at full 1:1 scale as a hand-cut paper world: the whole statewide coastline, major routes, land cover, streets and building footprints in one streaming map, with eight detailed neighborhoods to explore.
+Vice Versa is a massive open-world action parody built in Unreal Engine 5.8. It rebuilds the state of Florida at full 1:1 scale as a hand-cut paper world: the statewide coastline, major routes and land cover in one streaming map, with detailed streets, sidewalks and buildings in eight neighborhoods to explore.
 
 > **Status:** Active development. The Paper Florida world (`/Game/ViceVersa/Maps/L_PaperFlorida`) is the current editor and game default map. The statewide coast, major routes, land cover and indexed geography data are in place. Eight neighborhoods have detailed streets, sidewalks, buildings and props. A packaged statewide build and full street coverage are still in progress.
 
@@ -15,7 +15,7 @@ Vice Versa takes place in a full-scale Florida, built from measured public data 
 - **Paper Florida (statewide, 1:1 scale)** — the full Florida landmass with mapped water openings, a northern state-border backdrop, 208 major-road meshes and large land-cover patches (about 108,430 km²). The origin is Tampa International Airport (27.975469° N, 82.533248° W); the map uses UTM zone 17N (EPSG:32617) through Unreal's GeoReferencing plugin. 1 Unreal unit = 1 cm.
 - **World Partition streaming** — 256 m cells with a 768 m loading range. The map has 877 actor descriptors and 862 imported paper meshes, so the engine streams only the cells around the player.
 - **Eight detailed neighborhoods** — South Beach (Ocean Drive), Tampa, Downtown Miami, Key West, Orlando, Jacksonville, Tallahassee and Pensacola. Together they contain 7,511 building footprints, 6,167 road segments, 2,373 mapped sidewalks and 824 mapped crossings. Buildings use source heights, floor counts or type defaults.
-- **Statewide geography index** — four compact binary files in `Content/ViceVersa/Geography/` hold 8.3 million building footprints, 5.6 million street lines, 140 million elevation points (USGS 3DEP, 32 m grid) and 140 million land-cover cells (ESA WorldCover, 10 m).
+- **Statewide geography index** — compact binary files in `Content/ViceVersa/Geography/` hold the statewide data: 8.3 million building footprints, 5.6 million street lines, 140 million elevation points (USGS 3DEP, 32 m grid) and 140 million land-cover cells (ESA WorldCover, 10 m). A smaller `Border.pft` adds height overrides for the northern border backdrop.
 - **Ocean, reefs and sky** — paper ocean water, a reef and fish school off Miami, and cut-out clouds and sun.
 - **Editor views** — **Tools → Paper Florida** has a camera view for each neighborhood plus **State overview**. **Ocean Drive** is the player start.
 

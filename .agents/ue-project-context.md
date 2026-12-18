@@ -24,7 +24,7 @@ Short summary of the live state. Section 9 gives the grant detail and section 11
 | Plugin source | 218 files, all plain ASCII, 0 non-ASCII characters. |
 | MCP log setting | `[Core.Log]` `LogModelContextProtocol=Log` in `Config/DefaultEngine.ini`. Tool lines show, and the MCP client restart errors show a few times per launch. The 20:13 launch cleared the log folder; it held four such lines when read at 20:18 local. |
 | Backups | `Saved/VibeUE-Source-backup-20261211` (original plugin source), `SkillAssetsBackup` (32 skill assets), `Saved/Blueprints-backup-20261211-183550` (the two real Blueprints), `*.bak-20261211` and later `*.bak-*` copies next to each edited file. |
-| Editor now | Process 26180, started 07:39 local on 2026-12-16 (12:39 UTC). The open map is `/Game/ViceVersa/Maps/L_ViceVersa`. Kismet MCP listens on 8323; VibeUE and Epic toolsets on 8000. |
+| Editor now | Process 15884 (latest VibeUE signal 2026-12-18 07:24 UTC). The open map is `/Game/ViceVersa/Maps/L_PaperFlorida`. Kismet MCP listens on 8323; VibeUE and Epic toolsets on 8000. |
 
 **Two clocks.** The editor log writes UTC, five hours ahead of local time on this machine. A log line at 23:51 is 18:51 local. After 19:00 local the log date is also one day ahead: a log line at 00:11 on 2026-12-12 is 19:11 local on 2026-12-11. Notes here name one clock or the other, so read the label.
 
@@ -57,7 +57,7 @@ Short summary of the live state. Section 9 gives the grant detail and section 11
 | Project ID | 1EF395704DEBF41E9B2CC2A2EC8F3FDA |
 | Type | C++ game project with Blueprints |
 | Genre | [unknown] - nothing in the project states a genre |
-| Default map | `GameDefaultMap=/Game/ViceVersa/Maps/L_ViceVersa` in `Config/DefaultEngine.ini:66`. The editor and the packaged game start on it. |
+| Default map | `EditorStartupMap` and `GameDefaultMap` = `/Game/ViceVersa/Maps/L_PaperFlorida` in `Config/DefaultEngine.ini:71-72`. The editor and the packaged game start on it. |
 | Default GameMode | `/Game/Blueprints/BP_GameMode.BP_GameMode_C` (set as `GlobalDefaultGameMode`) |
 | Platform target | Windows, DX12, SM6 |
 | Tooling | VibeUE + Epic AI toolsets on `http://127.0.0.1:8000/mcp`; Kismet MCP on `http://127.0.0.1:8323/mcp` |

@@ -1,0 +1,35 @@
+{
+  "palette": {
+    "sky": "#8ED1F2",
+    "ocean": "#1E9FB5",
+    "shallows": "#6DD5CF",
+    "sand": "#F2D596",
+    "house": "#7EAEA1",
+    "trim": "#F7F2E4",
+    "roof": "#48453F",
+    "siding": "#5E8B82",
+    "leaves": "#4A9E45",
+    "wood": "#8C6A46",
+    "sun": "#FFD23F",
+    "floor": "#6E4E36",
+    "metal": "#BFC4C7",
+    "fabric": "#D9664A",
+    "couch": "#565C4A",
+    "bamboo": "#C9A96E",
+    "line": "#E4D9C3"
+  },
+  "style": {
+    "shadow": "#C9AE7C",
+    "outline": "#2B2320",
+    "grain_strength": 0.04,
+    "grain_frequency": 8.0
+  },
+  "sunset": {
+    "sky_top": "#A81C8C",
+    "sky_bottom": "#FF4F73",
+    "sun": "#FFC93C",
+    "sun_band": "#F7912A",
+    "tint": "#FF8FDB",
+    "sky_falloff": 1.6
+  }
+}

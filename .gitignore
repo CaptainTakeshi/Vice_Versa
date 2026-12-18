@@ -1,0 +1,34 @@
+# Unreal Engine generated and local folders
+/Binaries/
+/Intermediate/
+/Saved/
+/DerivedDataCache/
+/.vs/
+/.idea/
+*.sln
+*.slnx
+
+# Unreal build order logs
+/Build/Windows/FileOpenOrder/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Backup files
+*.bak
+*.bak-*
+
+# Third-party SDK plugins (not stored in this repository)
+/Plugins/DLSS/
+/Plugins/FSR/
+/Plugins/StreamlineNGXCommon/
+
+# VibeUE plugin build output (source, content and license are kept)
+/Plugins/VibeUE/Binaries/
+/Plugins/VibeUE/Intermediate/
+
+# Local tooling and backups
+/SkillAssetsBackup/
+/.cloud-attachments/
+/.freebuff/

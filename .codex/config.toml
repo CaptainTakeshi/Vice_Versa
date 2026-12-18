@@ -1,0 +1,6 @@
+[mcp_servers.unreal-mcp]
+url = "http://127.0.0.1:8000/mcp"
+
+[mcp_servers.Kismet]
+command = "C:/Users/Administrator/AppData/Local/Programs/Python/Python312/python.exe"
+args = ["C:/Users/Administrator/kismet-mcp.py"]

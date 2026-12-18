@@ -28,12 +28,12 @@ Editor captures of `/Game/ViceVersa/Maps/L_PaperFlorida`, taken 18 December 2026
 
 | View | Image |
 | --- | --- |
-| Ocean Drive, South Beach | ![Ocean Drive, South Beach](screenshots/paper-florida-ocean-drive.png) |
-| Downtown Miami | ![Downtown Miami](screenshots/paper-florida-miami.png) |
-| Tampa | ![Tampa](screenshots/paper-florida-tampa.png) |
-| Key West | ![Key West](screenshots/paper-florida-key-west.png) |
-| Orlando | ![Orlando](screenshots/paper-florida-orlando.png) |
-| Florida state overview | ![Florida state overview](screenshots/paper-florida-state-overview.png) |
+| Ocean Drive, South Beach | ![Ocean Drive, South Beach](screenshots/paper-florida-ocean-drive.webp) |
+| Downtown Miami | ![Downtown Miami](screenshots/paper-florida-miami.webp) |
+| Tampa | ![Tampa](screenshots/paper-florida-tampa.webp) |
+| Key West | ![Key West](screenshots/paper-florida-key-west.webp) |
+| Orlando | ![Orlando](screenshots/paper-florida-orlando.webp) |
+| Florida state overview | ![Florida state overview](screenshots/paper-florida-state-overview.webp) |
 
 ## Credits and licenses
 

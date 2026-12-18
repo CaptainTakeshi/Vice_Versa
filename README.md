@@ -14,11 +14,11 @@ All screenshots are editor captures of the current Paper Florida map, taken with
 
 | | |
 |:--:|:--:|
-| ![Ocean Drive, South Beach](docs/screenshots/paper-florida-ocean-drive.png) | ![Downtown Miami](docs/screenshots/paper-florida-miami.png) |
+| ![Ocean Drive, South Beach](docs/screenshots/paper-florida-ocean-drive.webp) | ![Downtown Miami](docs/screenshots/paper-florida-miami.webp) |
 | *Ocean Drive, South Beach* | *Downtown Miami* |
-| ![Tampa](docs/screenshots/paper-florida-tampa.png) | ![Key West](docs/screenshots/paper-florida-key-west.png) |
+| ![Tampa](docs/screenshots/paper-florida-tampa.webp) | ![Key West](docs/screenshots/paper-florida-key-west.webp) |
 | *Tampa* | *Key West* |
-| ![Orlando](docs/screenshots/paper-florida-orlando.png) | ![Florida state overview](docs/screenshots/paper-florida-state-overview.png) |
+| ![Orlando](docs/screenshots/paper-florida-orlando.webp) | ![Florida state overview](docs/screenshots/paper-florida-state-overview.webp) |
 | *Orlando* | *Florida state overview* |
 
 ---

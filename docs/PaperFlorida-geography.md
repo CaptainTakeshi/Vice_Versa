@@ -10,7 +10,7 @@ The five files in `Content/ViceVersa/Geography/` provide indexed data for nearby
 | Cover.pft | PFC1 | 564,382 | 158,026,976 | 140,195,625 classified land cells |
 | Border.pft | PFE1 | 2,401 | 1,445,418 | Sparse height overrides for the northern border backdrop (scenery) |
 
-![Editor state overview of the Paper Florida map: the 1:1 Florida landmass with land-cover colours and water](screenshots/paper-florida-state-overview.png)
+![Editor state overview of the Paper Florida map: the 1:1 Florida landmass with land-cover colours and water](screenshots/paper-florida-state-overview.webp)
 
 *Editor state overview of `/Game/ViceVersa/Maps/L_PaperFlorida` (18 December 2026).*
 

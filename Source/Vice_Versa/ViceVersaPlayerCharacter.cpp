@@ -2833,6 +2833,10 @@ namespace
 			const int32 Offshore=12+FMath::FloorToInt(1.65*(2.+FMath::Sin(K.X*.126)+FMath::Cos(K.Y*.148)));
 			const int32 Nursery=FMath::Max(FMath::Max(-2-K.X,K.X-3),FMath::Max(-1-K.Y,K.Y-1));
 			int32 Level=FMath::Clamp(Nursery,0,Offshore);
+			// The 35 m Jose Cuervo mesh needs a shallow bed beneath the entire
+			// skirt. Cap the shared corner field, preserving one-step slopes.
+			const int32 ReefRange=FMath::Max(FMath::Max(6616-K.X,K.X-6619),FMath::Max(6808-K.Y,K.Y-6811));
+			Level=FMath::Min(Level,FMath::Max(0,ReefRange));
 			for (int32 Ring=0; Ring<Level+2 && Level>0; ++Ring)
 			{
 				for (int32 I=-Ring;I<=Ring;++I)
@@ -2933,10 +2937,11 @@ namespace
 				High=FMath::Max(High,Levels[I]);
 			}
 			const FVector C=Center(K);
-			int32 H=Habitat(K);
+			const bool bReefShelf=FMath::Abs(K.X-6617)<=1 && FMath::Abs(K.Y-6809)<=1;
+			const int32 H=bReefShelf?5:Habitat(K);
 			const float Yaw=(FMath::Abs(K.X)<=2 && FMath::Abs(K.Y)<=1)?0.f:90.f*(GetTypeHash(K)%4);
 			// A limestone shaft just beyond the home trawler, plus occasional shelf sinkholes.
-			if (High==0 && (K==FIntPoint(0,-2) ||
+			if (!bReefShelf && High==0 && (K==FIntPoint(0,-2) ||
 				((FMath::Abs(K.X)>3 || FMath::Abs(K.Y)>3) && GetTypeHash(K)%59==7 && !HasLand(K))))
 			{
 				Cell.Kind=14;
@@ -2985,7 +2990,8 @@ namespace
 				else if (Cell.Kind==13) Cell.Scenery.Add(Piece(TEXT("Seep"),Floor,false,Yaw));
 				else if (Roll%2) Cell.Scenery.Add(Piece(TEXT("Scree"),Floor,false,Yaw));
 			}
-			Populate(K,Cell,H);
+			// The mapped reef has a separate school in the World Partition cell.
+			if (K!=FIntPoint(6617,6809)) Populate(K,Cell,H);
 		}
 		void Stream(FVector Pos)
 		{
@@ -3007,7 +3013,7 @@ namespace
 				if (!Cells.Contains(Key)) BuildCell(Key,Cells.Add(Key));
 			}
 			const FSeaCell& Local=Cells.FindChecked(K);
-			UE_LOG(LogTemp,Display,TEXT("VV Ocean: %s [%d,%d] bottom %.1f m, %d schools, %d animals, %d cells"),
+			UE_LOG(LogTemp,Display,TEXT("VV Ocean: %s [%d,%d] procedural base %.1f m, %d schools, %d animals, %d cells"),
 				Title(Local.Kind),K.X,K.Y,(Line-Bed(Local,FVector::ZeroVector))*.01,Local.Groups.Num(),Local.Shoal.Num(),Cells.Num());
 		}
 		void Wildlife(const FVector& Pos)
@@ -3155,12 +3161,20 @@ namespace
 				Port->AddViewportWidgetContent(Readout.ToSharedRef(),4);
 			}
 			const int32 D=FMath::Max(0,FMath::RoundToInt((Line-Location.Z-40.)*.1));
-			if (D==LastDepth) return;
-			LastDepth=D;
+			// Miami-Dade lists the reef at 20 ft. Only report that sounding on
+			// the inscribed disk of the 26-sided platform in marine.py.
+			const FVector2D ReefDelta(Location.X-23821356.84,Location.Y-24505106.44);
+			const bool bOnReef=ReefDelta.SizeSquared()<=1072.*1072.;
+			const int32 Reading=2*D+(bOnReef?1:0);
+			if (Reading==LastDepth) return;
+			LastDepth=Reading;
 			const auto& Here=Cells.FindChecked(Active);
-			const double Bottom=(Line-Bed(Here,Location-Center(Active)))*.01;
-			const FString Depth=Here.Kind>=8 && (Here.Kind!=14 || Bottom>50.)? FString::Printf(TEXT("     /     Floor ~%.0f m"),Bottom):FString();
-			Gauge->SetText(FText::FromString(FString::Printf(TEXT("%s    /    %.1f m%s\nC or B   Dive      Space or A   Rise      Shift or RT   Fast"),Title(Here.Kind),D*.1,*Depth)));
+			const double Bottom=bOnReef?6.096:(Line-Bed(Here,Location-Center(Active)))*.01;
+			FString Depth;
+			if (bOnReef) Depth=FString::Printf(TEXT("     /     Floor ~%.1f m"),Bottom);
+			else if (Here.Kind>=8 && (Here.Kind!=14 || Bottom>50.)) Depth=FString::Printf(TEXT("     /     Floor ~%.0f m"),Bottom);
+			const TCHAR* Site=bOnReef?TEXT("Jos\u00e9 Cuervo Reef"):Title(Here.Kind);
+			Gauge->SetText(FText::FromString(FString::Printf(TEXT("%s    /    %.1f m%s\nC or B   Dive      Space or A   Rise      Shift or RT   Fast"),Site,D*.1,*Depth)));
 		}
 		bool Ground(FVector P,FHitResult& Hit) const
 		{

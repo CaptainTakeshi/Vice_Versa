@@ -119,6 +119,19 @@ def groups(tile):
     assert start==len(verts)
 
 
+def base_height(height, a, b):
+    """Lowest terrain along a card's lower edge, including interior triangle seams."""
+    x,y = a
+    u,v = b
+    low = min(height(x,y),height(u,v))
+    # Piecewise-linear ground can turn only at grid lines or NW-SE diagonals.
+    for start,end in ((x,u),(y,v),(x-y,u-v)):
+        for k in range(min(start,end)//3200+1, (max(start,end)-1)//3200+1):
+            t = (k*3200-start)/(end-start)
+            low = min(low,height(x+t*(u-x),y+t*(v-y)))
+    return low-8.
+
+
 def drape(data, elevation_path=ELEVATION):
     result = {}
     path = Path(elevation_path)
@@ -132,6 +145,13 @@ def drape(data, elevation_path=ELEVATION):
             for first,last,x,y in groups(t):
                 lift = height(t['x']+x,t['y']+y)
                 verts.extend([a,b,z+lift] for a,b,z in t['verts'][first:last])
+                # Each sign starts with four post quads. Only extend their feet,
+                # or a card's bottom pair, never the board, lettering or canopy.
+                for offset in ((0,4,8,12) if last-first>6 else (0,)):
+                    j = first+offset
+                    a,b = [(t['x']+u,t['y']+v) for u,v,_ in verts[j:j+2]]
+                    base = min(verts[j][2],base_height(height,a,b))
+                    verts[j][2] = verts[j+1][2] = base
             result[i] = dict(t,verts=verts)
     return result
 
@@ -150,9 +170,13 @@ if __name__=='__main__':
                 signs += 1
             else:
                 cards += 1
-            lifted += after[first][2]>before[first][2]
-            dz = after[first][2]-before[first][2]
+            dz = after[first+2][2]-before[first+2][2]
+            lifted += dz>0
             for j in range(first,last):
                 assert before[j][:2]==after[j][:2]
-                assert abs(after[j][2]-before[j][2]-dz)<1e-6
+                offset = j-first
+                if offset<(16 if last-first>6 else 2) and offset%4<2:
+                    assert after[j][2]<=before[j][2]+dz+1e-6
+                else:
+                    assert abs(after[j][2]-before[j][2]-dz)<1e-6
     print(len(fixed),'treeline tiles,',signs,'closures,',cards,'cards,',lifted,'raised groups')

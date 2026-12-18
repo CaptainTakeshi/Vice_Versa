@@ -344,12 +344,60 @@ struct FTile
 		Key = InKey;
 		Catalog.Open();
 		Ground.Load(Catalog.Dem, Key);
+		// A raised node contributes to four ground cells. Keep the original
+		// shoreline wherever one of those cells is outside Florida's land mask.
+		// The same halo is needed by road strips and footprints crossing a seam.
+		TArray<uint8> Cover, Dem;
+		for (int32 J = -1; J <= 1 && Catalog.Cover.Index.Num(); ++J)
+		for (int32 I = -1; I <= 1; ++I)
+		{
+			Catalog.Cover.Read(Key + FIntPoint(I,J), Cover);
+			for (int32 Y = 0; Y < Cells; ++Y)
+			for (int32 X = 0; X < Cells; ++X)
+			{
+				if (Cover.Num() == Cells*Cells && Cover[Y*Cells+X] != 0) continue;
+				const int32 U = (I+1)*Cells+X, V = (J+1)*Cells+Y;
+				Ground.H[V][U] = Ground.H[V+1][U] = 0;
+				Ground.H[V][U+1] = Ground.H[V+1][U+1] = 0;
+			}
+		}
+
+		// Border.pft carries only the join to the non-playable mainland.
+		// Keep the 1.4 MB overlay immutable across workers, with no shared file cursor.
+		static const TMap<FIntPoint,TArray<uint8>> Border = []()
+		{
+			TMap<FIntPoint,TArray<uint8>> Tiles;
+			FLayer Layer;
+			if (Layer.Open(TEXT("Border.pft"), "PFE1", 32))
+			{
+				Tiles.Reserve(Layer.Index.Num());
+				for (const FEntry& Entry : Layer.Index)
+					if (Entry.Bytes == 578) Layer.Read(Entry.Key, Tiles.Add(Entry.Key));
+			}
+			UE_LOG(LogTemp, Display, TEXT("Paper Florida border: %d height tiles"), Tiles.Num());
+			return Tiles;
+		}();
+		const FVector Base = Origin(Key);
+		for (int32 J = -1; J <= 1; ++J)
+		for (int32 I = -1; I <= 1; ++I)
+		{
+			const TArray<uint8>* Data = Border.Find(Key + FIntPoint(I,J));
+			if (!Data || Data->Num() != 578) continue;
+			for (int32 Y = 0; Y <= Cells; ++Y)
+			for (int32 X = 0; X <= Cells; ++X)
+			{
+				int16 Height;
+				FMemory::Memcpy(&Height, Data->GetData()+2*(Y*(Cells+1)+X), 2);
+				if (Height == -32768) continue;
+				const int32 U = I*Cells+X, V = J*Cells+Y;
+				Ground.H[V+Cells][U+Cells] = FMath::Max(0.,Height-120.) *
+					DistrictWeight(Base.X+U*GridSpacingCm, Base.Y+V*GridSpacingCm);
+			}
+		}
 		Vectors(Catalog.Buildings, true);
 		Vectors(Catalog.Roads, false);
-		TArray<uint8> Cover, Dem;
 		Catalog.Cover.Read(Key, Cover);
 		Catalog.Dem.Read(Key, Dem);
-		const FVector Base = Origin(Key);
 		constexpr int32 Pitch = GridSpacingCm / 8;
 		constexpr int32 Side = Cells * 8;
 		bool Blocked[Side][Side] = {};
